@@ -127,17 +127,11 @@
         .perguntas p { color: var(--cinza-claro); font-size: 16px; line-height: 1.65; padding: 0 48px 26px 0; }
 
         /* LOCALIZAÇÃO */
-        .local { display: grid; grid-template-columns: 55fr 45fr; background: #fff; }
-        .local-texto { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 110px 48px; }
-        .local-texto .display { font-size: clamp(44px, 6.6vw, 96px); }
-        .local-texto .display em { font-style: inherit; color: var(--verde-texto); }
+        .local { background: #fff; }
+        .local-texto { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 120px 24px; }
+        .local-texto .display { font-size: clamp(44px, 6.6vw, 96px); max-width: 11em; text-wrap: balance; }
+        .local-texto .display em { display: block; font-style: inherit; color: var(--verde-texto); }
         .local-texto p:not(.display) { color: var(--cinza); font-size: 16px; font-weight: 500; margin-top: 26px; }
-        .local-mapa { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--verde-fundo); color: #fff; text-align: center; overflow: hidden; padding: 64px 24px; transition: background-color .2s; }
-        .local-mapa:hover { background: #126c16; }
-        .local-mapa:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
-        .local-mapa i { font-size: 46px; }
-        .local-mapa strong { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 48px; line-height: .95; text-transform: uppercase; }
-        .local-mapa small { font-size: 11.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
 
         /* FINAL */
         .final { position: relative; background: var(--verde-fundo); color: #fff; padding: 120px 0 130px; overflow: hidden; }
@@ -167,9 +161,7 @@
             .modalidades .lado, .faq .lado { position: static; }
             .modalidades { padding-top: 120px; }
             .cards { grid-template-columns: 1fr 1fr; }
-            .local { grid-template-columns: 1fr; }
             .local-texto { padding: 80px 24px; }
-            .local-mapa { min-height: 320px; }
         }
         @media (max-width: 599.98px) {
             .barra-topo { font-size: 10px; letter-spacing: .14em; }
@@ -329,11 +321,6 @@
                 <p class="display">Estrada Coronel Pedro Corrêa, 1519 <em>Barra Olímpica.</em></p>
                 <p>Rio de Janeiro - RJ</p>
             </div>
-            <a class="local-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20Coronel%20Pedro%20Corr%C3%AAa%2C%201519%20-%20Barra%20Ol%C3%ADmpica%2C%20Rio%20de%20Janeiro%20-%20RJ" target="_blank" rel="noopener">
-                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                <strong>Lifefit<br>Barra Rio 2</strong>
-                <small>Abrir no Google Maps</small>
-            </a>
         </section>
 
         <!-- SEÇÃO 5 -->
