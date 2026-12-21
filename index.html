@@ -14,190 +14,308 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
     <style>
         :root {
-            --verde: #2FB633;
-            --verde-hover: #36c93a;
-            --verde-escuro: #1d5a20;
-            --texto: rgba(255,255,255,.72);
+            --verde: #2FB633;          /* marca: detalhes e texto sobre fundo escuro */
+            --verde-fundo: #17861b;    /* superfícies com texto branco (contraste 4,7:1) */
+            --verde-texto: #11701a;    /* texto verde sobre fundo claro */
+            --verde-sombra: #062a08;   /* segunda linha dos títulos sobre verde */
+            --preto: #141414;
+            --creme: #F5F1EA;
+            --cinza: #6b665e;
+            --cinza-claro: #a9a49b;
+            --display: 'Bebas Neue', 'Arial Narrow', sans-serif;
         }
         *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            margin: 0;
-            color: #fff;
-            font-family: 'Google Sans', sans-serif;
-            font-size: 16px;
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-            background: #000;
-        }
-        body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, #17401a 0%, #0a1a0b 14%, #000 32%); }
-        img { max-width: 100%; display: block; }
+        html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
+        body { margin: 0; background: var(--preto); color: var(--preto); font-family: 'Montserrat', sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; }
+        img, svg { display: block; max-width: 100%; }
         a { color: inherit; text-decoration: none; }
-        h1, h2, h3, p { margin: 0; }
+        h1, h2, h3, p, ul { margin: 0; padding: 0; }
+        ul { list-style: none; }
 
-        .linha { height: 5px; background: var(--verde-escuro); }
-        .centro { width: 100%; max-width: 806px; margin: 0 auto; padding: 0 24px; text-align: center; }
+        .wrap { width: 100%; max-width: 1288px; margin: 0 auto; padding: 0 24px; }
 
-        /* TOPO */
-        .topo { padding: 64px 0 48px; }
-        .topo img { height: 64px; width: auto; margin: 0 auto; }
-        .topo span { display: block; margin-top: 12px; font-size: 13px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--texto); }
+        /* TIPOGRAFIA */
+        .display { font-family: var(--display); font-style: italic; font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: .005em; }
+        .kicker { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--verde-texto); margin-bottom: 18px; }
+        .h2 { font-size: clamp(48px, 8vw, 115px); }
+        .h2 em { font-style: inherit; color: var(--verde-texto); }
+        .escuro .kicker, .escuro .h2 em { color: var(--verde); }
 
-        /* TEXTOS */
-        .chamada { font-size: 48px; line-height: 1.5; font-weight: 400; letter-spacing: -.5px; text-wrap: pretty; }
-        .chamada strong { font-weight: 700; }
-        .subtitulo { font-size: 32px; line-height: 1.35; font-weight: 400; text-wrap: balance; margin-bottom: 40px; }
-        .subtitulo strong { font-weight: 700; }
+        /* BOTÕES */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--display); font-style: italic; text-transform: uppercase; letter-spacing: .04em; line-height: 1; padding: 19px 28px 15px; transition: background-color .2s, color .2s, transform .2s; }
+        .btn-verde { background: var(--verde-fundo); color: #fff; font-size: 28px; }
+        .btn-verde:hover { background: #126c16; }
+        .btn-preto { background: var(--preto); color: #fff; font-size: 34px; padding: 24px 34px 18px; }
+        .btn-preto:hover { background: #000; }
+        .btn-contorno { border: 2px solid var(--preto); font-size: 22px; padding: 13px 18px 9px; }
+        .btn-contorno:hover { background: var(--preto); color: #fff; }
+        .btn:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+        .btn .seta { font-style: normal; font-family: 'Montserrat', sans-serif; font-size: .7em; transition: transform .2s; }
+        .btn:hover .seta { transform: translateX(4px); }
 
-        /* BOTÃO */
-        .btn {
-            display: inline-flex; align-items: center; gap: 16px;
-            background: var(--verde); color: #fff; border-radius: 100px;
-            padding: 16px 16px 16px 32px;
-            font-size: 26px; line-height: 1.2; font-weight: 600; text-transform: uppercase;
-            transition: background-color .25s, transform .25s;
-        }
-        .btn .seta { flex: none; display: grid; place-items: center; width: 45px; height: 45px; border-radius: 50%; background: var(--verde-escuro); font-size: 15px; transition: transform .25s; }
-        .btn:hover, .btn:focus-visible { background: var(--verde-hover); }
-        .btn:hover .seta { transform: rotate(45deg); }
-        .btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+        /* HERO */
+        .hero { position: relative; color: #fff; background: #0d0d0d url('https://redelifefit.com.br/images/unidades/capa-itaguai.jpg') right center / cover no-repeat; overflow: hidden; }
+        .hero::before { content: ""; position: absolute; inset: 0; background: rgba(10,10,10,.72); }
+        .hero::after { content: ""; position: absolute; inset: 0; background: var(--verde-fundo); clip-path: polygon(0 0, 64% 0, 56% 100%, 0 100%); }
+        .hero .marca-dagua { position: absolute; top: -2vw; right: -2vw; z-index: 1; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 19vw; line-height: .8; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 2px rgba(47,182,51,.35); pointer-events: none; user-select: none; }
+        .hero .wrap { position: relative; z-index: 2; }
 
-        .hero { padding: 56px 0 72px; }
-        .hero .btn { margin-top: 44px; }
+        .barra-topo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 26px 0 22px; border-bottom: 1px solid rgba(255,255,255,.3); font-size: 11.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+        .barra-topo img { height: 34px; width: auto; filter: brightness(0) invert(1); }
+        .barra-topo span:last-child { text-align: right; }
 
-        /* GRADE DE CARDS */
-        .bloco { padding: 32px 0 72px; }
-        .grade { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 16px; max-width: 758px; margin: 0 auto; }
-        .card { width: 242px; border-radius: 24px; overflow: hidden; background: var(--verde-escuro); transition: transform .25s; }
-        .card:hover { transform: translateY(-4px); }
-        .card .midia { aspect-ratio: 242 / 216; background: #0e130e; }
-        .card .midia img { width: 100%; height: 100%; object-fit: cover; }
-        .card h3 { padding: 15px 12px; font-size: 14px; line-height: 1.5; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; text-wrap: balance; }
+        .hero-grade { display: grid; grid-template-columns: 1fr 470px; gap: 48px; align-items: center; padding: 64px 0 150px; }
+        .hero .kicker { color: #fff; }
+        .hero h1 { font-size: clamp(72px, 11.4vw, 164px); }
+        .hero h1 span { display: block; color: var(--verde-sombra); }
+        .hero-texto { max-width: 34em; margin-top: 28px; font-size: 18.5px; line-height: 1.55; font-weight: 600; }
+        .etiquetas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        .etiquetas li { background: var(--preto); font-family: var(--display); font-style: italic; font-size: 20px; letter-spacing: .04em; line-height: 1; padding: 8px 12px 6px; }
 
-        .card-icone .midia { aspect-ratio: auto; height: 150px; display: grid; place-items: center; }
-        .card-icone .midia i { font-size: 54px; color: var(--verde); }
+        .cartao { background: #fff; color: var(--preto); padding: 34px 32px 28px; }
+        .cartao .kicker { color: var(--verde-texto); margin-bottom: 12px; }
+        .cartao h2 { font-size: 56px; margin-bottom: 26px; }
+        .cartao h2 em { font-style: inherit; color: var(--verde-texto); }
+        .cartao .btn { width: 100%; }
+        .cartao-qr { display: flex; gap: 18px; align-items: center; margin-top: 26px; padding-top: 24px; border-top: 1px solid #e6e2da; }
+        .cartao-qr .qr { flex: none; width: 112px; height: 112px; }
+        .cartao-qr strong { display: block; font-family: var(--display); font-style: italic; font-weight: 400; font-size: 24px; line-height: 1; text-transform: uppercase; margin-bottom: 6px; }
+        .cartao-qr p { color: var(--cinza); font-size: 14px; line-height: 1.5; }
 
-        .midia.vazia { background: #0e130e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='none' stroke='%23333' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='150' y='105' width='100' height='80' rx='8'/%3E%3Ccircle cx='178' cy='132' r='9'/%3E%3Cpath d='M158 178l30-28 20 18 14-12 20 22'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; }
-        .card-mais { display: flex; align-items: center; justify-content: center; background: var(--verde); min-height: 269px; }
-        .card-mais h3 { font-size: 18px; }
+        /* FAIXA */
+        .faixa { position: relative; z-index: 3; margin: -64px -2% 0; background: var(--preto); transform: rotate(-2deg); overflow: hidden; padding: 20px 0 14px; border-top: 4px solid var(--verde); }
+        .faixa-trilho { display: flex; width: max-content; animation: rolar 38s linear infinite; }
+        .faixa-trilho span { font-family: var(--display); font-style: italic; font-size: 48px; line-height: 1; letter-spacing: .03em; text-transform: uppercase; color: #fff; padding: 0 28px; white-space: nowrap; }
+        .faixa-trilho span:nth-child(even) { color: var(--verde); }
+        @keyframes rolar { to { transform: translateX(-50%); } }
+
+        /* MODALIDADES */
+        .modalidades { position: relative; background: var(--preto); color: #fff; padding: 150px 0 0; overflow: hidden; }
+        .modalidades .grade { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; }
+        .modalidades .lado { position: sticky; top: 40px; }
+        .modalidades .lado p { color: var(--cinza-claro); font-size: 17px; margin-top: 28px; max-width: 26em; }
+        .modalidades .lado .btn { margin-top: 32px; }
+        .lista { border-top: 2px solid #fff; }
+        .lista li { display: flex; align-items: baseline; gap: 22px; padding: 18px 0 8px; border-bottom: 1px solid rgba(255,255,255,.14); transition: padding-left .25s; }
+        .lista li:hover { padding-left: 10px; }
+        .lista small { flex: none; width: 22px; font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--verde); }
+        .lista strong { font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(40px, 5.4vw, 78px); line-height: 1; text-transform: uppercase; }
+        .marca-gigante { margin: 90px 0 -3.6vw; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 25vw; line-height: .78; letter-spacing: -.05em; text-align: center; background: linear-gradient(180deg, var(--verde-fundo) 0%, rgba(23,134,27,.15) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; pointer-events: none; }
+
+        /* ESTRUTURA */
+        .estrutura { background: var(--creme); padding: 120px 0; }
+        .estrutura .h2 { max-width: 11em; margin-bottom: 64px; }
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .card { background: #fff; border-top: 8px solid var(--verde); display: flex; flex-direction: column; transition: transform .25s; }
+        .card:hover { transform: translateY(-6px); }
+        .card .foto { aspect-ratio: 4 / 3; background: #e9e4da url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='none' stroke='%23c9c2b4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='150' y='105' width='100' height='80' rx='8'/%3E%3Ccircle cx='178' cy='132' r='9'/%3E%3Cpath d='M158 178l30-28 20 18 14-12 20 22'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat; overflow: hidden; }
+        .card .foto img { width: 100%; height: 100%; object-fit: cover; }
+        .card h3 { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 36px; line-height: 1; text-transform: uppercase; padding: 24px 24px 22px; }
+        .card-mais { background: var(--verde-fundo); border-top-color: var(--preto); color: #fff; justify-content: flex-end; min-height: 300px; }
+        .card-mais h3 { font-size: 72px; line-height: .9; padding: 28px; }
 
         /* FAQ */
-        .faq { max-width: 758px; margin: 0 auto; text-align: left; display: grid; gap: 12px; }
-        .faq details { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 24px; padding: 0 28px; transition: border-color .25s; }
-        .faq details[open] { border-color: var(--verde-escuro); }
-        .faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: 18px; font-weight: 600; cursor: pointer; }
-        .faq summary::-webkit-details-marker { display: none; }
-        .faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--verde-escuro); font-size: 20px; font-weight: 400; transition: transform .25s; }
-        .faq details[open] summary::after { transform: rotate(45deg); }
-        .faq summary:focus-visible { outline: 2px solid var(--verde); outline-offset: 4px; border-radius: 8px; }
-        .faq p { padding: 0 0 22px; color: var(--texto); font-size: 16px; line-height: 1.6; }
+        .faq { background: var(--preto); color: #fff; padding: 120px 0; }
+        .faq .grade { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
+        .faq .lado { position: sticky; top: 40px; }
+        .perguntas { border-top: 2px solid #fff; }
+        .perguntas details { border-bottom: 1px solid rgba(255,255,255,.14); }
+        .perguntas summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0 18px; cursor: pointer; font-family: var(--display); font-style: italic; font-size: 34px; line-height: 1.05; text-transform: uppercase; }
+        .perguntas summary::-webkit-details-marker { display: none; }
+        .perguntas summary::after { content: "+"; flex: none; font-family: 'Montserrat', sans-serif; font-style: normal; font-size: 30px; font-weight: 400; line-height: 1; color: var(--verde); transition: transform .25s; }
+        .perguntas details[open] summary { color: var(--verde); }
+        .perguntas details[open] summary::after { transform: rotate(45deg); }
+        .perguntas summary:focus-visible { outline: 2px solid var(--verde); outline-offset: 4px; }
+        .perguntas p { color: var(--cinza-claro); font-size: 16px; line-height: 1.65; padding: 0 48px 26px 0; }
 
-        /* FINAL E RODAPÉ */
-        .final { padding: 64px 0 72px; }
-        .rodape { padding: 0 0 48px; color: #5a5a5a; font-size: 14px; line-height: 1.6; text-align: center; }
-        .rodape a:hover { color: #9a9a9a; }
-        .rodape p + p { margin-top: 6px; }
+        /* LOCALIZAÇÃO */
+        .local { display: grid; grid-template-columns: 55fr 45fr; background: #fff; }
+        .local-texto { padding: 110px 64px 110px max(24px, calc((100vw - 1240px) / 2)); }
+        .local-texto .display { font-size: clamp(44px, 6.6vw, 96px); }
+        .local-texto .display em { font-style: inherit; color: var(--verde-texto); }
+        .local-texto p:not(.display) { color: var(--cinza); font-size: 16px; font-weight: 500; margin: 26px 0 30px; }
+        .local-mapa { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--verde-fundo); color: #fff; text-align: center; overflow: hidden; padding: 64px 24px; transition: background-color .2s; }
+        .local-mapa:hover { background: #126c16; }
+        .local-mapa:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+        .local-mapa i { font-size: 46px; }
+        .local-mapa strong { font-family: var(--display); font-style: italic; font-weight: 400; font-size: 48px; line-height: .95; text-transform: uppercase; }
+        .local-mapa small { font-size: 11.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
 
-        @media (max-width: 767.98px) {
-            body::before { background: linear-gradient(90deg, #163a18 0%, #071208 40%, #000 75%); }
-            .topo { padding: 40px 0 32px; }
-            .topo img { height: 48px; }
-            .topo span { font-size: 11px; }
-            .chamada { font-size: 24px; }
-            .subtitulo { font-size: 24px; margin-bottom: 28px; }
-            .btn { font-size: 14px; gap: 12px; padding: 10px 10px 10px 20px; }
-            .btn .seta { width: 32px; height: 32px; font-size: 12px; }
-            .hero { padding: 32px 0 48px; }
-            .hero .btn { margin-top: 24px; }
-            .bloco { padding: 24px 0 56px; }
-            .grade { gap: 20px; }
-            .card { width: 100%; max-width: 300px; }
-            .grade-icones { gap: 12px; }
-            .grade-icones .card { width: calc(50% - 6px); }
-            .card-icone .midia { height: 110px; }
-            .card-icone .midia i { font-size: 40px; }
-            .card h3 { font-size: 13px; letter-spacing: .2em; }
-            .grade-icones .card h3 { font-size: 11px; letter-spacing: .12em; padding: 12px 8px; }
-            .card-mais { min-height: 120px; }
-            .faq details { padding: 0 20px; border-radius: 20px; }
-            .faq summary { font-size: 16px; padding: 18px 0; }
-            .final { padding: 48px 0 56px; }
+        /* FINAL */
+        .final { position: relative; background: var(--verde-fundo); color: #fff; padding: 120px 0 130px; overflow: hidden; }
+        .final .linhas { position: absolute; right: 0; bottom: 0; width: 62%; height: 70%; }
+        .final .wrap { position: relative; }
+        .final h2 { font-size: clamp(52px, 8.2vw, 118px); max-width: 12.5em; }
+        .final h2 span { color: var(--verde-sombra); }
+        .final .btn { margin-top: 48px; }
+
+        /* RODAPÉ */
+        .rodape { background: #0a0a0a; color: var(--cinza-claro); padding: 40px 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+        .rodape .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .rodape img { height: 34px; width: auto; }
+        .rodape a { text-decoration: underline; text-underline-offset: 3px; }
+        .rodape a:hover { color: #fff; }
+
+        /* RESPONSIVO */
+        @media (max-width: 1099.98px) {
+            .hero-grade { grid-template-columns: 1fr 400px; gap: 32px; }
+            .cartao h2 { font-size: 46px; }
+        }
+        @media (max-width: 899.98px) {
+            .hero { background: var(--verde-fundo); }
+            .hero::before, .hero::after, .hero .marca-dagua { display: none; }
+            .barra-topo { grid-template-columns: auto 1fr; }
+            .barra-topo span:first-child { display: none; }
+            .barra-topo img { height: 30px; }
+            .hero-grade { grid-template-columns: 1fr; gap: 40px; padding: 44px 0 120px; }
+            .cartao-qr { display: none; }
+            .modalidades .grade, .faq .grade { grid-template-columns: 1fr; gap: 48px; }
+            .modalidades .lado, .faq .lado { position: static; }
+            .modalidades { padding-top: 120px; }
+            .cards { grid-template-columns: 1fr 1fr; }
+            .local { grid-template-columns: 1fr; }
+            .local-texto { padding: 80px 24px; }
+            .local-mapa { min-height: 320px; }
+        }
+        @media (max-width: 599.98px) {
+            .barra-topo { font-size: 10px; letter-spacing: .14em; }
+            .hero-grade { padding: 36px 0 100px; }
+            .hero-texto { font-size: 16.5px; }
+            .etiquetas li { font-size: 17px; }
+            .cartao { padding: 26px 20px 22px; }
+            .cartao h2 { font-size: 42px; margin-bottom: 20px; }
+            .btn-verde { font-size: 21px; padding: 17px 18px 13px; gap: 10px; }
+            .btn-preto { width: 100%; font-size: 28px; padding: 20px 22px 15px; justify-content: space-between; }
+            .faixa { margin-top: -48px; padding: 16px 0 11px; }
+            .faixa-trilho span { font-size: 34px; padding: 0 18px; }
+            .modalidades { padding-top: 96px; }
+            .estrutura, .faq { padding: 84px 0; }
+            .estrutura .h2 { margin-bottom: 40px; }
+            .cards { grid-template-columns: 1fr; gap: 16px; }
+            .card h3 { font-size: 32px; }
+            .card-mais { min-height: 180px; }
+            .card-mais h3 { font-size: 56px; }
+            .perguntas summary { font-size: 27px; }
+            .perguntas p { padding-right: 0; }
+            .local-texto { padding: 72px 24px; }
+            .final { padding: 88px 0 96px; }
+            .final .btn { margin-top: 36px; }
+            .rodape .wrap { flex-direction: column; align-items: flex-start; }
         }
 
         /* ENTRADA */
-        .js .surge { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .8s ease, transform .8s ease; }
+        .js .surge { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .8s ease, transform .8s ease; }
         .js .surge.visto { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
+            .faixa-trilho { animation: none; }
             .js .surge { opacity: 1; transform: none; transition: none; }
-            .card, .btn, .btn .seta, .faq summary::after { transition: none; }
+            .card, .btn, .btn .seta, .lista li, .perguntas summary::after { transition: none; }
             .card:hover { transform: none; }
-            .btn:hover .seta { transform: none; }
+            .lista li:hover { padding-left: 0; }
         }
     </style>
     <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-    <header class="topo">
-        <div class="centro">
-            <img src="https://redelifefit.com.br/images/varios/logo-lifefit.png" alt="Lifefit">
-            <span>Barra Rio 2</span>
-        </div>
-    </header>
-    <div class="linha"></div>
-
-    <main>
-        <!-- SEÇÃO 1 -->
-        <section class="hero">
-            <div class="centro surge">
-                <h1 class="chamada">Entre agora no <strong>Grupo VIP da Lifefit Barra Rio 2</strong> e tenha acesso às condições <strong>EXCLUSIVAS</strong> de pré-venda!</h1>
-                <a href="https://chat.whatsapp.com/CEe7Gq2wyM6HiIqINfC1m8" target="_blank" rel="noopener" class="btn">Quero entrar no Grupo VIP<span class="seta" aria-hidden="true"><i class="fas fa-arrow-right" style="transform:rotate(-45deg)"></i></span></a>
+    <!-- SEÇÃO 1 -->
+    <header class="hero" id="topo">
+        <div class="marca-dagua" aria-hidden="true">lifefit</div>
+        <div class="wrap">
+            <div class="barra-topo">
+                <span>Barra Olímpica · RJ</span>
+                <img src="https://redelifefit.com.br/images/varios/logo-lifefit.png" alt="Lifefit">
+                <span>Grupo VIP · Barra Rio 2</span>
             </div>
-        </section>
 
-        <!-- SEÇÃO 2 -->
-        <section class="bloco">
-            <div class="centro">
-                <h2 class="subtitulo surge">Escolha o treino que combina com a sua rotina</h2>
-                <div class="grade grade-icones">
-                    <div class="card card-icone surge"><div class="midia"><i class="fas fa-bicycle" aria-hidden="true"></i></div><h3>Lifebike</h3></div>
-                    <div class="card card-icone surge"><div class="midia"><i class="fas fa-biking" aria-hidden="true"></i></div><h3>Bike Indoor</h3></div>
-                    <div class="card card-icone surge"><div class="midia"><i class="fas fa-sync-alt" aria-hidden="true"></i></div><h3>Circuito Funcional</h3></div>
-                    <div class="card card-icone surge"><div class="midia"><i class="fas fa-child" aria-hidden="true"></i></div><h3>Mat Pilates</h3></div>
-                    <div class="card card-icone surge"><div class="midia"><i class="fas fa-hand-rock" aria-hidden="true"></i></div><h3>Muay Thai</h3></div>
-                    <div class="card card-icone surge"><div class="midia"><i class="fas fa-arrows-alt-v" aria-hidden="true"></i></div><h3>Alongamento</h3></div>
-                    <div class="card card-icone surge"><div class="midia"><i class="fas fa-dumbbell" aria-hidden="true"></i></div><h3>Ginástica Localizada</h3></div>
-                    <div class="card card-icone surge"><div class="midia"><i class="fas fa-music" aria-hidden="true"></i></div><h3>Life Dance</h3></div>
+            <div class="hero-grade">
+                <div class="surge">
+                    <span class="kicker">Pré-venda Lifefit</span>
+                    <h1 class="display">Grupo VIP <span>Barra Rio 2.</span></h1>
+                    <p class="hero-texto">Entre agora no Grupo VIP da Lifefit Barra Rio 2 e tenha acesso às condições EXCLUSIVAS de pré-venda!</p>
+                    <ul class="etiquetas">
+                        <li>Lote Fundador em 05/01</li>
+                        <li>Inauguração em 18/01</li>
+                        <li>2h de estacionamento grátis</li>
+                    </ul>
+                </div>
+
+                <div class="cartao surge">
+                    <span class="kicker">Grupo VIP no WhatsApp</span>
+                    <h2 class="display">Entre no <em>Grupo VIP</em></h2>
+                    <a href="https://chat.whatsapp.com/CEe7Gq2wyM6HiIqINfC1m8" target="_blank" rel="noopener" class="btn btn-verde">Quero entrar no Grupo VIP <span class="seta" aria-hidden="true">→</span></a>
+                    <div class="cartao-qr">
+                        <svg class="qr" role="img" aria-label="QR code do Grupo VIP no WhatsApp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#141414" d="M0 0.5h7m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h7M0 1.5h1m5 0h1m3 0h3m3 0h2m1 0h3m2 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h4m1 0h1m5 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h2m2 0h3m2 0h4m1 0h1m3 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m2 0h1m1 0h4m3 0h1m2 0h1M0 8.5h1m3 0h1m1 0h3m1 0h4m3 0h1m1 0h1m1 0h2m1 0h6m2 0h1M2 9.5h1m2 0h1m2 0h4m1 0h4m1 0h1m4 0h3m3 0h2M0 10.5h1m5 0h1m1 0h2m2 0h1m2 0h1m1 0h1m3 0h3m2 0h1m2 0h1m1 0h1M1 11.5h2m5 0h1m2 0h2m1 0h2m1 0h2m2 0h1m1 0h3m6 0h1M0 12.5h1m3 0h1m1 0h1m2 0h2m2 0h2m3 0h5m1 0h1m1 0h1m1 0h2m1 0h2M4 13.5h2m1 0h2m1 0h4m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2M0 14.5h1m1 0h2m1 0h4m2 0h4m1 0h1m2 0h1m1 0h3m1 0h4m1 0h2M2 15.5h1m4 0h1m1 0h2m1 0h1m4 0h6m1 0h4M0 16.5h1m3 0h1m1 0h5m1 0h4m1 0h1m3 0h3m2 0h1m1 0h2m1 0h1M0 17.5h1m3 0h1m2 0h6m3 0h3m2 0h1m1 0h1m1 0h1m3 0h2M2 18.5h2m1 0h3m1 0h1m3 0h3m2 0h1m1 0h2m1 0h2m1 0h2m1 0h1M0 19.5h1m1 0h1m4 0h1m2 0h1m1 0h2m2 0h1m4 0h1m1 0h1m1 0h1m1 0h1m3 0h1M3 20.5h4m2 0h2m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2M0 21.5h2m2 0h2m2 0h1m2 0h2m4 0h4m1 0h1m4 0h1m3 0h1M2 22.5h2m2 0h4m1 0h1m3 0h1m2 0h1m1 0h5m2 0h1m3 0h1M3 23.5h1m1 0h1m2 0h1m3 0h1m1 0h5m2 0h1m1 0h1m1 0h2m1 0h1M0 24.5h2m1 0h2m1 0h2m2 0h5m2 0h1m1 0h10m1 0h3M8 25.5h1m2 0h2m3 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h1M0 26.5h7m1 0h1m3 0h1m2 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h2m1 0h1M0 27.5h1m5 0h1m3 0h1m3 0h1m2 0h3m1 0h2m1 0h1m3 0h1m2 0h2M0 28.5h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m2 0h3m3 0h6m2 0h1M0 29.5h1m1 0h3m1 0h1m4 0h3m2 0h2m1 0h1m4 0h1m1 0h4M0 30.5h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h4m1 0h1m1 0h2m1 0h3M0 31.5h1m5 0h1m3 0h3m1 0h1m2 0h7m5 0h1M0 32.5h7m1 0h1m1 0h3m1 0h2m1 0h2m2 0h4m1 0h1m2 0h1m2 0h1"/></svg>
+                        <div>
+                            <strong>No computador?</strong>
+                            <p>Aponte a câmera do celular para o código e entre pelo WhatsApp.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </header>
+
+    <div class="faixa" aria-hidden="true">
+        <div class="faixa-trilho">
+            <span>Grupo VIP</span><span>Barra Rio 2</span><span>Pré-venda</span><span>Lote Fundador</span><span>Barra Olímpica</span><span>Condições exclusivas</span>
+            <span>Grupo VIP</span><span>Barra Rio 2</span><span>Pré-venda</span><span>Lote Fundador</span><span>Barra Olímpica</span><span>Condições exclusivas</span>
+        </div>
+    </div>
+
+    <main>
+        <!-- SEÇÃO 2 -->
+        <section class="modalidades escuro">
+            <div class="wrap grade">
+                <div class="lado surge">
+                    <span class="kicker">Modalidades</span>
+                    <h2 class="display h2">Escolha o treino que combina <em>com a sua rotina.</em></h2>
+                    <p>Todas inclusas na mensalidade.</p>
+                </div>
+                <ul class="lista surge">
+                    <li><small>01</small><strong>Lifebike</strong></li>
+                    <li><small>02</small><strong>Bike Indoor</strong></li>
+                    <li><small>03</small><strong>Circuito Funcional</strong></li>
+                    <li><small>04</small><strong>Mat Pilates</strong></li>
+                    <li><small>05</small><strong>Muay Thai</strong></li>
+                    <li><small>06</small><strong>Alongamento</strong></li>
+                    <li><small>07</small><strong>Ginástica Localizada</strong></li>
+                    <li><small>08</small><strong>Life Dance</strong></li>
+                </ul>
+            </div>
+            <div class="marca-gigante" aria-hidden="true">lifefit</div>
         </section>
 
         <!-- SEÇÃO 3 -->
-        <section class="bloco">
-            <div class="centro">
-                <h2 class="subtitulo surge">Conheça o que te espera na <strong>Lifefit Barra Rio 2</strong></h2>
-                <div class="grade">
-                    <div class="card surge"><div class="midia vazia"></div><h3>Área Kids com monitoria</h3></div>
-                    <div class="card surge"><div class="midia"><img src="https://redelifefit.com.br/images/prevenda/diferenciais/taquara/estacao-conecta-d2eedf.jpg" alt="" loading="lazy"></div><h3>Estação Coworking</h3></div>
-                    <div class="card surge"><div class="midia"><img src="https://redelifefit.com.br/images/prevenda/diferenciais/taquara/estacao-sintonia-d2f2c1.jpg" alt="" loading="lazy"></div><h3>Estação Sintonia</h3></div>
-                    <div class="card surge"><div class="midia"><img src="https://redelifefit.com.br/images/prevenda/diferenciais/taquara/area-game-d2f4a9.jpg" alt="" loading="lazy"></div><h3>Estação Game</h3></div>
-                    <div class="card surge"><div class="midia"><img src="https://redelifefit.com.br/images/prevenda/diferenciais/taquara/espaco-cafe-d2f676.jpg" alt="" loading="lazy"></div><h3>Espaço Café</h3></div>
+        <section class="estrutura">
+            <div class="wrap">
+                <span class="kicker surge">Estrutura</span>
+                <h2 class="display h2 surge">Conheça o que te espera na <em>Lifefit Barra Rio 2.</em></h2>
+                <div class="cards">
+                    <div class="card surge"><div class="foto"></div><h3>Área Kids com monitoria</h3></div>
+                    <div class="card surge"><div class="foto"><img src="https://redelifefit.com.br/images/prevenda/diferenciais/taquara/estacao-conecta-d2eedf.jpg" alt="" loading="lazy"></div><h3>Estação Coworking</h3></div>
+                    <div class="card surge"><div class="foto"><img src="https://redelifefit.com.br/images/prevenda/diferenciais/taquara/estacao-sintonia-d2f2c1.jpg" alt="" loading="lazy"></div><h3>Estação Sintonia</h3></div>
+                    <div class="card surge"><div class="foto"><img src="https://redelifefit.com.br/images/prevenda/diferenciais/taquara/area-game-d2f4a9.jpg" alt="" loading="lazy"></div><h3>Estação Game</h3></div>
+                    <div class="card surge"><div class="foto"><img src="https://redelifefit.com.br/images/prevenda/diferenciais/taquara/espaco-cafe-d2f676.jpg" alt="" loading="lazy"></div><h3>Espaço Café</h3></div>
                     <div class="card card-mais surge"><h3>E muito mais!</h3></div>
                 </div>
             </div>
         </section>
 
         <!-- SEÇÃO 4 -->
-        <section class="bloco">
-            <div class="centro">
-                <h2 class="subtitulo surge">Perguntas frequentes</h2>
-                <div class="faq surge">
+        <section class="faq escuro">
+            <div class="wrap grade">
+                <div class="lado surge">
+                    <span class="kicker">Dúvidas</span>
+                    <h2 class="display h2">Perguntas <em>frequentes.</em></h2>
+                </div>
+                <div class="perguntas surge">
                     <details>
                         <summary>Quando será a inauguração?</summary>
                         <p>A inauguração da Lifefit Barra Rio 2 está prevista para o dia 18 de janeiro de 2027.</p>
@@ -226,21 +344,38 @@
             </div>
         </section>
 
-        <div class="linha"></div>
+        <section class="local">
+            <div class="local-texto surge">
+                <span class="kicker">Onde estamos</span>
+                <p class="display">Estrada Coronel Pedro Corrêa, 1519 <em>Barra Olímpica.</em></p>
+                <p>Rio de Janeiro - RJ</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20Coronel%20Pedro%20Corr%C3%AAa%2C%201519%20-%20Barra%20Ol%C3%ADmpica%2C%20Rio%20de%20Janeiro%20-%20RJ" target="_blank" rel="noopener" class="btn btn-contorno">Como chegar <span class="seta" aria-hidden="true">→</span></a>
+            </div>
+            <a class="local-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20Coronel%20Pedro%20Corr%C3%AAa%2C%201519%20-%20Barra%20Ol%C3%ADmpica%2C%20Rio%20de%20Janeiro%20-%20RJ" target="_blank" rel="noopener">
+                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                <strong>Lifefit<br>Barra Rio 2</strong>
+                <small>Abrir no Google Maps</small>
+            </a>
+        </section>
 
         <!-- SEÇÃO 5 -->
         <section class="final">
-            <div class="centro surge">
-                <h2 class="subtitulo">Garanta sua vaga no Grupo VIP e seja um dos primeiros a viver essa experiência!</h2>
-                <a href="https://chat.whatsapp.com/CEe7Gq2wyM6HiIqINfC1m8" target="_blank" rel="noopener" class="btn">Quero entrar no Grupo VIP<span class="seta" aria-hidden="true"><i class="fas fa-arrow-right" style="transform:rotate(-45deg)"></i></span></a>
+            <svg class="linhas" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+                <polyline points="0,300 160,140 420,140 600,0" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+                <polyline points="80,300 230,190 470,190 600,90" fill="none" stroke="rgba(6,42,8,.5)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="wrap surge">
+                <h2 class="display">Garanta sua vaga no Grupo VIP <span>e seja um dos primeiros a viver essa experiência!</span></h2>
+                <a href="https://chat.whatsapp.com/CEe7Gq2wyM6HiIqINfC1m8" target="_blank" rel="noopener" class="btn btn-preto">Quero entrar no Grupo VIP <span class="seta" aria-hidden="true">→</span></a>
             </div>
         </section>
     </main>
 
     <footer class="rodape">
-        <div class="centro">
-            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20Coronel%20Pedro%20Corr%C3%AAa%2C%201519%20-%20Barra%20Ol%C3%ADmpica%2C%20Rio%20de%20Janeiro%20-%20RJ" target="_blank" rel="noopener">Estrada Coronel Pedro Corrêa, 1519 - Barra Olímpica, Rio de Janeiro - RJ</a></p>
-            <p>Desenvolvido por Base Tech | Agência de Marketing, Vendas &amp; Performance</p>
+        <div class="wrap">
+            <img src="https://redelifefit.com.br/images/varios/logo-lifefit.png" alt="Lifefit">
+            <span>© 2026 Lifefit · Unidade Barra Rio 2</span>
+            <span><a href="https://redelifefit.com.br" target="_blank" rel="noopener">redelifefit.com.br</a> · Desenvolvido por Base Tech</span>
         </div>
     </footer>
 
