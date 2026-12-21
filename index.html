@@ -50,8 +50,6 @@
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--display); font-style: italic; text-transform: uppercase; letter-spacing: .04em; line-height: 1; padding: 19px 28px 15px; transition: background-color .2s, color .2s, transform .2s; }
         .btn-preto { background: var(--preto); color: #fff; font-size: 34px; padding: 24px 34px 18px; }
         .btn-preto:hover { background: #000; }
-        .btn-contorno { border: 2px solid var(--preto); font-size: 22px; padding: 13px 18px 9px; }
-        .btn-contorno:hover { background: var(--preto); color: #fff; }
         .btn:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
         .btn .seta { font-style: normal; font-family: 'Montserrat', sans-serif; font-size: .7em; transition: transform .2s; }
         .btn:hover .seta { transform: translateX(4px); }
@@ -130,10 +128,10 @@
 
         /* LOCALIZAÇÃO */
         .local { display: grid; grid-template-columns: 55fr 45fr; background: #fff; }
-        .local-texto { padding: 110px 64px 110px max(24px, calc((100vw - 1240px) / 2)); }
+        .local-texto { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 110px 48px; }
         .local-texto .display { font-size: clamp(44px, 6.6vw, 96px); }
         .local-texto .display em { font-style: inherit; color: var(--verde-texto); }
-        .local-texto p:not(.display) { color: var(--cinza); font-size: 16px; font-weight: 500; margin: 26px 0 30px; }
+        .local-texto p:not(.display) { color: var(--cinza); font-size: 16px; font-weight: 500; margin-top: 26px; }
         .local-mapa { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: var(--verde-fundo); color: #fff; text-align: center; overflow: hidden; padding: 64px 24px; transition: background-color .2s; }
         .local-mapa:hover { background: #126c16; }
         .local-mapa:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
@@ -330,7 +328,6 @@
                 <span class="kicker">Onde estamos</span>
                 <p class="display">Estrada Coronel Pedro Corrêa, 1519 <em>Barra Olímpica.</em></p>
                 <p>Rio de Janeiro - RJ</p>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20Coronel%20Pedro%20Corr%C3%AAa%2C%201519%20-%20Barra%20Ol%C3%ADmpica%2C%20Rio%20de%20Janeiro%20-%20RJ" target="_blank" rel="noopener" class="btn btn-contorno">Como chegar <span class="seta" aria-hidden="true">→</span></a>
             </div>
             <a class="local-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Estrada%20Coronel%20Pedro%20Corr%C3%AAa%2C%201519%20-%20Barra%20Ol%C3%ADmpica%2C%20Rio%20de%20Janeiro%20-%20RJ" target="_blank" rel="noopener">
                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
