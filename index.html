@@ -97,6 +97,20 @@
         .marca-gigante { margin: 90px 0 -3.6vw; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 25vw; line-height: .78; letter-spacing: -.05em; text-align: center; background: linear-gradient(180deg, var(--verde-fundo) 0%, rgba(23,134,27,.15) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; pointer-events: none; }
 
         /* ESTRUTURA */
+        /* GALERIA */
+        .galeria { background: #fff; padding: 120px 0; }
+        .galeria-topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 56px; }
+        .galeria-topo .h2 { max-width: 10em; }
+        .galeria-topo p { color: var(--cinza); font-size: 14px; text-align: right; white-space: nowrap; }
+        .fotos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+        .fotos figure { position: relative; margin: 0; overflow: hidden; background: var(--preto); grid-column: span 4; aspect-ratio: 16 / 10; }
+        .fotos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+        .fotos figure:hover img { transform: scale(1.04); }
+        .fotos figcaption { position: absolute; inset: auto 0 0 0; padding: 48px 20px 16px; background: linear-gradient(transparent, rgba(0,0,0,.72)); color: #fff; font-family: var(--display); font-style: italic; font-size: 28px; line-height: 1; text-transform: uppercase; }
+        .fotos .f-grande { grid-column: span 8; grid-row: span 2; aspect-ratio: auto; }
+        .fotos .f-grande figcaption { font-size: 40px; padding: 64px 28px 24px; }
+        .fotos .f-larga { grid-column: span 12; aspect-ratio: 3 / 1; }
+        .fotos .f-larga figcaption { font-size: 40px; padding: 64px 28px 24px; }
         .estrutura { background: var(--creme); padding: 120px 0; }
         .estrutura .h2 { max-width: 11em; margin-bottom: 64px; }
         .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -156,6 +170,13 @@
             .modalidades .lado, .faq .lado { position: static; }
             .modalidades { padding-top: 120px; }
             .cards { grid-template-columns: 1fr 1fr; }
+            .galeria-topo { flex-direction: column; align-items: flex-start; }
+            .galeria-topo p { text-align: left; }
+            .fotos { grid-template-columns: 1fr 1fr; }
+            .fotos figure { grid-column: span 1; aspect-ratio: 4 / 3; }
+            .fotos .f-grande { grid-column: span 2; grid-row: auto; aspect-ratio: 16 / 9; }
+            .fotos .f-larga { grid-column: span 1; aspect-ratio: 4 / 3; }
+            .fotos .f-larga figcaption { font-size: 28px; padding: 48px 20px 16px; }
             .local-texto { padding: 80px 24px; }
         }
         @media (max-width: 599.98px) {
@@ -172,6 +193,12 @@
             .estrutura, .faq { padding: 84px 0; }
             .estrutura .h2 { margin-bottom: 40px; }
             .cards { grid-template-columns: 1fr; gap: 16px; }
+            .galeria { padding: 84px 0; }
+            .galeria-topo { margin-bottom: 36px; gap: 16px; }
+            .fotos { gap: 8px; }
+            .fotos figcaption { font-size: 20px; padding: 32px 12px 10px; }
+            .fotos .f-grande figcaption { font-size: 28px; padding: 40px 16px 14px; }
+            .fotos .f-larga figcaption { font-size: 20px; padding: 32px 12px 10px; }
             .card h3 { font-size: 32px; }
             .card-mais { min-height: 180px; }
             .card-mais h3 { font-size: 56px; }
@@ -192,6 +219,8 @@
             .js .surge { opacity: 1; transform: none; transition: none; }
             .card, .btn, .btn .seta, .lista li, .perguntas summary::after { transition: none; }
             .card:hover { transform: none; }
+            .fotos img { transition: none; }
+            .fotos figure:hover img { transform: none; }
             .lista li:hover { padding-left: 0; }
         }
     </style>
@@ -232,6 +261,28 @@
     </div>
 
     <main>
+        <!-- GALERIA -->
+        <section class="galeria">
+            <div class="wrap">
+                <div class="galeria-topo surge">
+                    <div>
+                        <span class="kicker">A unidade</span>
+                        <h2 class="display h2">Por dentro da <em>Lifefit Barra Rio 2.</em></h2>
+                    </div>
+                    <p>Imagens ilustrativas do projeto.</p>
+                </div>
+                <div class="fotos surge">
+                    <figure class="f-grande"><img src="images/galeria-fachada-1600.webp" srcset="images/galeria-fachada-800.webp 800w, images/galeria-fachada-1600.webp 1600w" sizes="(max-width: 899px) 100vw, 66vw" width="1600" height="900" alt="Fachada da Lifefit Barra Rio 2 vista do alto, com estacionamento" loading="lazy"><figcaption>Fachada</figcaption></figure>
+                    <figure><img src="images/galeria-recepcao-1600.webp" srcset="images/galeria-recepcao-800.webp 800w, images/galeria-recepcao-1600.webp 1600w" sizes="(max-width: 899px) 50vw, 33vw" width="1600" height="900" alt="Recepção com balcão e catracas de acesso" loading="lazy"><figcaption>Recepção</figcaption></figure>
+                    <figure><img src="images/galeria-musculacao-1600.webp" srcset="images/galeria-musculacao-800.webp 800w, images/galeria-musculacao-1600.webp 1600w" sizes="(max-width: 899px) 50vw, 33vw" width="1600" height="900" alt="Área de musculação com pesos livres e máquinas" loading="lazy"><figcaption>Musculação</figcaption></figure>
+                    <figure><img src="images/galeria-funcional-1600.webp" srcset="images/galeria-funcional-800.webp 800w, images/galeria-funcional-1600.webp 1600w" sizes="(max-width: 899px) 50vw, 33vw" width="1600" height="900" alt="Área de treino funcional e alongamento" loading="lazy"><figcaption>Área funcional</figcaption></figure>
+                    <figure><img src="images/galeria-lifebox-1600.webp" srcset="images/galeria-lifebox-800.webp 800w, images/galeria-lifebox-1600.webp 1600w" sizes="(max-width: 899px) 50vw, 33vw" width="1600" height="900" alt="Espaço LifeBox de treino Hyrox" loading="lazy"><figcaption>LifeBox</figcaption></figure>
+                    <figure><img src="images/galeria-energy-1600.webp" srcset="images/galeria-energy-800.webp 800w, images/galeria-energy-1600.webp 1600w" sizes="(max-width: 899px) 50vw, 33vw" width="1600" height="900" alt="Sala Energy com aula de step" loading="lazy"><figcaption>Energy</figcaption></figure>
+                    <figure class="f-larga"><img src="images/galeria-vox-1600.webp" srcset="images/galeria-vox-800.webp 800w, images/galeria-vox-1600.webp 1600w" sizes="(max-width: 899px) 50vw, 100vw" width="1600" height="900" alt="Sala VOX de bike indoor" loading="lazy"><figcaption>VOX</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
         <!-- SEÇÃO 2 -->
         <section class="modalidades escuro">
             <div class="wrap grade">
